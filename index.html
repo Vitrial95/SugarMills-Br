@@ -1,85 +1,64 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DATAGRO | Brazil Sugar Mills Globe</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DATAGRO | Brazil Sugar Mills</title>
 
-  <style>
-    @import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap");
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap');
 
-    body {
-      margin: 0;
-      overflow: hidden;
-      background: transparent;
-    }
+body {
+  margin: 0;
+  overflow: hidden;
+  background: transparent;
+}
 
-    #globeViz {
-      width: 100vw;
-      height: 100vh;
-      overflow: hidden;
-      font-family: "Orbitron", sans-serif;
-    }
+#globeViz {
+  width: 100vw;
+  height: 100vh;
+}
 
-    .label-sci {
-      background: rgba(0, 30, 40, 0.75);
-      border: 1px solid rgba(0, 255, 150, 0.9);
-      border-radius: 8px;
-      padding: 4px 9px;
-      font-size: 11px;
-      color: #fff;
-      text-shadow: 0 0 4px rgba(0, 255, 180, 0.75);
-      box-shadow:
-        0 0 8px rgba(0, 255, 180, 0.45),
-        inset 0 0 4px rgba(0, 255, 180, 0.25);
-      backdrop-filter: blur(5px);
-      white-space: nowrap;
-      pointer-events: auto;
-      position: relative;
-      display: inline-block;
-      cursor: pointer;
-    }
+.label-sci {
+  background: rgba(0,30,40,.85);
+  border: 1px solid #00ff96;
+  border-radius: 7px;
+  padding: 4px 8px;
+  font: 10px Orbitron, sans-serif;
+  color: white;
+  box-shadow: 0 0 8px rgba(0,255,150,.5);
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+}
 
-    .tooltip {
-      display: none;
-      position: absolute;
-      top: 26px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(0, 20, 30, 0.96);
-      border: 1px solid rgba(0, 255, 150, 0.8);
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 11px;
-      min-width: 150px;
-      max-width: 230px;
-      color: white;
-      white-space: normal;
-      box-shadow: 0 0 8px rgba(0, 255, 150, 0.4);
-      z-index: 10;
-      line-height: 1.7;
-    }
-
-    .label-sci:hover .tooltip {
-      display: block;
-    }
-  </style>
+#status {
+  position: fixed;
+  bottom: 12px;
+  left: 12px;
+  z-index: 20;
+  color: #00ff96;
+  font: 11px Arial, sans-serif;
+  background: rgba(0,20,30,.8);
+  padding: 7px 10px;
+  border-radius: 5px;
+}
+</style>
 </head>
 
 <body>
 
 <div id="globeViz"></div>
+<div id="status">Inicializando globo...</div>
 
-<!-- LIBRERÍAS -->
 <script src="https://unpkg.com/three"></script>
 <script src="https://unpkg.com/globe.gl"></script>
 
 <script>
 
-// ======================================================
-// 1. BASE DE DATOS DE INGENIOS AZUCAREROS DE BRASIL
-// ======================================================
+// ==========================================
+// 1. BASE DE DATOS DE INGENIOS
+// ==========================================
 
 const engenhos = [
 
@@ -94,8 +73,8 @@ const engenhos = [
   },
 
   {
-    name: "Usina de ejemplo",
-    group: "Grupo de ejemplo",
+    name: "Ingenio de prueba",
+    group: "Grupo de prueba",
     state: "Goiás",
     uf: "GO",
     lat: -17.5,
@@ -103,61 +82,47 @@ const engenhos = [
     info: "Ingenio de demostración"
   }
 
-  // AGREGA AQUÍ TUS INGENIOS REALES
-  //
-  // {
-  //   name: "Nombre del ingenio",
-  //   group: "Grupo económico",
-  //   state: "Minas Gerais",
-  //   uf: "MG",
-  //   lat: -19.0,
-  //   lng: -44.0,
-  //   info: "Azúcar, etanol y bioenergía"
-  // }
-
 ];
 
 
-// ======================================================
-// 2. CENTROS GEOGRÁFICOS DE LOS ESTADOS
-// ======================================================
+// ==========================================
+// 2. CENTROS DE LOS ESTADOS
+// ==========================================
 
 const stateCenters = [
-
-  {name:"Acre", lat:-9.0, lng:-70.0, uf:"AC"},
-  {name:"Alagoas", lat:-9.6, lng:-36.6, uf:"AL"},
-  {name:"Amapá", lat:1.4, lng:-51.8, uf:"AP"},
-  {name:"Amazonas", lat:-4.0, lng:-64.0, uf:"AM"},
-  {name:"Bahia", lat:-12.5, lng:-41.5, uf:"BA"},
-  {name:"Ceará", lat:-5.2, lng:-39.5, uf:"CE"},
-  {name:"Distrito Federal", lat:-15.8, lng:-47.9, uf:"DF"},
-  {name:"Espírito Santo", lat:-19.5, lng:-40.7, uf:"ES"},
-  {name:"Goiás", lat:-16.0, lng:-49.5, uf:"GO"},
-  {name:"Maranhão", lat:-5.0, lng:-45.0, uf:"MA"},
-  {name:"Mato Grosso", lat:-13.0, lng:-56.0, uf:"MT"},
-  {name:"Mato Grosso do Sul", lat:-20.5, lng:-54.5, uf:"MS"},
-  {name:"Minas Gerais", lat:-18.5, lng:-44.5, uf:"MG"},
-  {name:"Pará", lat:-3.5, lng:-52.0, uf:"PA"},
-  {name:"Paraíba", lat:-7.2, lng:-36.5, uf:"PB"},
-  {name:"Paraná", lat:-24.5, lng:-51.5, uf:"PR"},
-  {name:"Pernambuco", lat:-8.3, lng:-37.5, uf:"PE"},
-  {name:"Piauí", lat:-7.0, lng:-42.5, uf:"PI"},
-  {name:"Rio de Janeiro", lat:-22.2, lng:-42.5, uf:"RJ"},
-  {name:"Rio Grande do Norte", lat:-5.8, lng:-36.5, uf:"RN"},
-  {name:"Rio Grande do Sul", lat:-29.5, lng:-53.0, uf:"RS"},
-  {name:"Rondônia", lat:-10.8, lng:-63.0, uf:"RO"},
-  {name:"Roraima", lat:2.0, lng:-61.5, uf:"RR"},
-  {name:"Santa Catarina", lat:-27.3, lng:-50.5, uf:"SC"},
-  {name:"São Paulo", lat:-22.5, lng:-48.5, uf:"SP"},
-  {name:"Sergipe", lat:-10.5, lng:-37.3, uf:"SE"},
-  {name:"Tocantins", lat:-10.0, lng:-48.0, uf:"TO"}
-
+  {name:"Acre",lat:-9,lng:-70,uf:"AC"},
+  {name:"Alagoas",lat:-9.6,lng:-36.6,uf:"AL"},
+  {name:"Amapá",lat:1.4,lng:-51.8,uf:"AP"},
+  {name:"Amazonas",lat:-4,lng:-64,uf:"AM"},
+  {name:"Bahia",lat:-12.5,lng:-41.5,uf:"BA"},
+  {name:"Ceará",lat:-5.2,lng:-39.5,uf:"CE"},
+  {name:"Distrito Federal",lat:-15.8,lng:-47.9,uf:"DF"},
+  {name:"Espírito Santo",lat:-19.5,lng:-40.7,uf:"ES"},
+  {name:"Goiás",lat:-16,lng:-49.5,uf:"GO"},
+  {name:"Maranhão",lat:-5,lng:-45,uf:"MA"},
+  {name:"Mato Grosso",lat:-13,lng:-56,uf:"MT"},
+  {name:"Mato Grosso do Sul",lat:-20.5,lng:-54.5,uf:"MS"},
+  {name:"Minas Gerais",lat:-18.5,lng:-44.5,uf:"MG"},
+  {name:"Pará",lat:-3.5,lng:-52,uf:"PA"},
+  {name:"Paraíba",lat:-7.2,lng:-36.5,uf:"PB"},
+  {name:"Paraná",lat:-24.5,lng:-51.5,uf:"PR"},
+  {name:"Pernambuco",lat:-8.3,lng:-37.5,uf:"PE"},
+  {name:"Piauí",lat:-7,lng:-42.5,uf:"PI"},
+  {name:"Rio de Janeiro",lat:-22.2,lng:-42.5,uf:"RJ"},
+  {name:"Rio Grande do Norte",lat:-5.8,lng:-36.5,uf:"RN"},
+  {name:"Rio Grande do Sul",lat:-29.5,lng:-53,uf:"RS"},
+  {name:"Rondônia",lat:-10.8,lng:-63,uf:"RO"},
+  {name:"Roraima",lat:2,lng:-61.5,uf:"RR"},
+  {name:"Santa Catarina",lat:-27.3,lng:-50.5,uf:"SC"},
+  {name:"São Paulo",lat:-22.5,lng:-48.5,uf:"SP"},
+  {name:"Sergipe",lat:-10.5,lng:-37.3,uf:"SE"},
+  {name:"Tocantins",lat:-10,lng:-48,uf:"TO"}
 ];
 
 
-// ======================================================
+// ==========================================
 // 3. CREACIÓN DEL GLOBO
-// ======================================================
+// ==========================================
 
 const globe = Globe()(
   document.getElementById("globeViz")
@@ -169,171 +134,165 @@ const globe = Globe()(
 
 .backgroundColor("rgba(0,0,0,0)")
 
+.showAtmosphere(true)
 
-// ======================================================
-// 4. DELIMITACIÓN DE LOS ESTADOS BRASILEÑOS
-// ======================================================
+.atmosphereColor("#00ff96")
 
-// GeoJSON con los límites de las 27 unidades federativas.
+.atmosphereAltitude(0.12);
 
-fetch(
-  "https://cdn.jsdelivr.net/gh/henriquemalvar/br-geojson@main/dist/estados.geojson"
-)
 
-.then(res => {
-  if (!res.ok) throw new Error("Error cargando estados");
-  return res.json();
+// ==========================================
+// 4. CONFIGURACIÓN DE LOS ESTADOS
+// ==========================================
+
+globe
+  .polygonCapColor(() => "rgba(0,0,0,0)")
+  .polygonSideColor(() => "rgba(0,0,0,0)")
+  .polygonStrokeColor(() => "#00ff96")
+  .polygonAltitude(0.008)
+  .polygonLabel(d => {
+
+    const uf = d.properties.sigla;
+
+    const state = stateCenters.find(s => s.uf === uf);
+
+    const mills = engenhos.filter(e => e.uf === uf);
+
+    return `
+      <div style="
+        background:rgba(0,20,30,.96);
+        border:1px solid #00ff96;
+        border-radius:8px;
+        padding:10px;
+        color:white;
+        font-family:Arial;
+      ">
+        <b>${state ? state.name : d.properties.nome}</b><br>
+        Estado: ${uf}<br>
+        Ingenios: ${mills.length}
+      </div>
+    `;
+  });
+
+
+// ==========================================
+// 5. ETIQUETAS DE LOS ESTADOS
+// ==========================================
+
+globe
+  .htmlElementsData(stateCenters)
+
+  .htmlLat(d => d.lat)
+
+  .htmlLng(d => d.lng)
+
+  .htmlAltitude(0.015)
+
+  .htmlElement(d => {
+
+    const el = document.createElement("div");
+
+    el.className = "label-sci";
+
+    el.textContent = d.uf;
+
+    el.title = d.name;
+
+    return el;
+  });
+
+
+// ==========================================
+// 6. PUNTOS DE LOS INGENIOS
+// ==========================================
+
+globe
+  .pointsData(engenhos)
+
+  .pointLat(d => d.lat)
+
+  .pointLng(d => d.lng)
+
+  .pointColor(() => "#00ff96")
+
+  .pointAltitude(0.025)
+
+  .pointRadius(0.12)
+
+  .pointLabel(d => `
+    <div style="
+      background:rgba(0,20,30,.96);
+      border:1px solid #00ff96;
+      border-radius:8px;
+      padding:10px;
+      color:white;
+      font-family:Arial;
+      line-height:1.7;
+    ">
+      <b>${d.name}</b><br>
+      Grupo: ${d.group}<br>
+      Estado: ${d.state} (${d.uf})<br>
+      ${d.info || ""}
+    </div>
+  `);
+
+
+// ==========================================
+// 7. CARGA DE LOS LÍMITES GEOGRÁFICOS
+// ==========================================
+
+const geoURL =
+"https://cdn.jsdelivr.net/gh/henriquemalvar/br-geojson@main/dist/estados.geojson";
+
+fetch(geoURL)
+
+.then(response => {
+
+  if (!response.ok) {
+    throw new Error("HTTP " + response.status);
+  }
+
+  return response.json();
+
 })
 
 .then(data => {
 
-  console.log("Unidades federativas:", data.features.length);
+  if (!data.features || data.features.length === 0) {
+    throw new Error("GeoJSON sin estados");
+  }
 
-  globe
-    .polygonsData(data.features)
+  console.log("Estados encontrados:", data.features.length);
 
-    .polygonCapColor(() => "rgba(0,0,0,0)")
+  console.log("Propiedades:", data.features[0].properties);
 
-    .polygonSideColor(() => "rgba(0,0,0,0)")
+  globe.polygonsData(data.features);
 
-    .polygonStrokeColor(() => "rgb(0,255,150)")
-
-    .polygonStrokeWidth(0.6)
-
-    .polygonAltitude(0.012)
-
-    .polygonLabel(d => {
-
-      const uf = d.properties.sigla;
-
-      const state = stateCenters.find(
-        s => s.uf === uf
-      );
-
-      const mills = engenhos.filter(
-        e => e.uf === uf
-      );
-
-      return `
-        <div style="
-          background:rgba(0,20,30,0.96);
-          border:1px solid #00ff96;
-          border-radius:8px;
-          padding:10px 14px;
-          color:white;
-          font-family:Arial;
-          line-height:1.7;
-        ">
-          <b>${state ? state.name : uf}</b><br>
-          Estado: ${uf}<br>
-          Ingenios registrados: ${mills.length}
-        </div>
-      `;
-
-    });
+  document.getElementById("status").textContent =
+    "Mapa cargado: " + data.features.length + " unidades federativas";
 
 })
 
-.catch(err => {
-  console.error("Error cargando mapa:", err);
+.catch(error => {
+
+  console.error("Error del mapa:", error);
+
+  document.getElementById("status").textContent =
+    "Error cargando estados: " + error.message;
+
 });
 
 
-// ======================================================
-// 5. ETIQUETAS DE LOS ESTADOS
-// ======================================================
-
-globe
-
-.htmlElementsData(stateCenters)
-
-.htmlElement(d => {
-
-  const el = document.createElement("div");
-
-  el.className = "label-sci";
-
-  const mills = engenhos.filter(
-    e => e.uf === d.uf
-  );
-
-  el.innerHTML = `
-    ${d.name}
-    <div class="tooltip">
-      <b>${d.name}</b><br>
-      UF: ${d.uf}<br>
-      Ingenios registrados: ${mills.length}
-    </div>
-  `;
-
-  return el;
-
-})
-
-.htmlLat(d => d.lat)
-
-.htmlLng(d => d.lng);
-
-
-// ======================================================
-// 6. PUNTOS GEOGRÁFICOS DE LOS INGENIOS
-// ======================================================
-
-globe
-
-.pointsData(engenhos)
-
-.pointLat(d => d.lat)
-
-.pointLng(d => d.lng)
-
-.pointColor(() => "#00ff96")
-
-.pointAltitude(0.025)
-
-.pointRadius(0.18)
-
-.pointLabel(d => `
-
-  <div style="
-    background:rgba(0,20,30,0.96);
-    border:1px solid #00ff96;
-    border-radius:8px;
-    padding:10px;
-    color:white;
-    font-family:Arial;
-    line-height:1.7;
-  ">
-
-    <b>${d.name}</b><br>
-    Grupo: ${d.group}<br>
-    Estado: ${d.state} (${d.uf})<br>
-    ${d.info || ""}
-
-  </div>
-
-`);
-
-
-// ======================================================
-// 7. CONFIGURACIÓN DE ROTACIÓN
-// ======================================================
+// ==========================================
+// 8. CONFIGURACIÓN DE LA CÁMARA
+// ==========================================
 
 globe.controls().autoRotate = false;
 
-
-// ======================================================
-// 8. POSICIÓN INICIAL DEL GLOBO
-// ======================================================
-
 globe.pointOfView({
-
   lat: -14,
-
   lng: -52,
-
-  altitude: 2.2
-
+  altitude: 2.0
 });
 
 </script>
