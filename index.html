@@ -1,10 +1,14 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <title>DATAGRO - Brazil Sugar Mills Globe</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DATAGRO | Brazil Sugar Mills Globe</title>
 
   <style>
+    @import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap");
+
     body {
       margin: 0;
       overflow: hidden;
@@ -14,10 +18,9 @@
     #globeViz {
       width: 100vw;
       height: 100vh;
+      overflow: hidden;
       font-family: "Orbitron", sans-serif;
     }
-
-    @import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap");
 
     .label-sci {
       background: rgba(0, 30, 40, 0.75);
@@ -25,28 +28,37 @@
       border-radius: 8px;
       padding: 4px 9px;
       font-size: 11px;
-      color: white;
-      text-shadow: 0 0 5px rgba(0,255,180,0.8);
-      box-shadow: 0 0 8px rgba(0,255,180,0.4);
+      color: #fff;
+      text-shadow: 0 0 4px rgba(0, 255, 180, 0.75);
+      box-shadow:
+        0 0 8px rgba(0, 255, 180, 0.45),
+        inset 0 0 4px rgba(0, 255, 180, 0.25);
+      backdrop-filter: blur(5px);
       white-space: nowrap;
+      pointer-events: auto;
+      position: relative;
+      display: inline-block;
       cursor: pointer;
     }
 
     .tooltip {
       display: none;
       position: absolute;
-      top: 25px;
+      top: 26px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(0,20,30,0.95);
-      border: 1px solid rgba(0,255,150,0.8);
+      background: rgba(0, 20, 30, 0.96);
+      border: 1px solid rgba(0, 255, 150, 0.8);
       border-radius: 8px;
       padding: 8px 12px;
       font-size: 11px;
       min-width: 150px;
       max-width: 230px;
+      color: white;
       white-space: normal;
+      box-shadow: 0 0 8px rgba(0, 255, 150, 0.4);
       z-index: 10;
+      line-height: 1.7;
     }
 
     .label-sci:hover .tooltip {
@@ -56,163 +68,275 @@
 </head>
 
 <body>
-  <div id="globeViz"></div>
 
-  <script src="https://unpkg.com/three"></script>
-  <script src="https://unpkg.com/globe.gl"></script>
+<div id="globeViz"></div>
 
-  <script>
-    // BASE DE DATOS DE INGENIOS
-    // Agrega aquí tus ingenios con sus coordenadas reales.
+<!-- LIBRERÍAS -->
+<script src="https://unpkg.com/three"></script>
+<script src="https://unpkg.com/globe.gl"></script>
 
-    const engenhos = [
-      {
-        name: "Ingenio de prueba",
-        group: "Grupo de prueba",
-        state: "São Paulo",
-        lat: -22.5,
-        lng: -48.0,
-        info: "Ingenio de demostración"
-      }
+<script>
 
-      // EJEMPLO:
-      // {
-      //   name: "Usina X",
-      //   group: "Grupo X",
-      //   state: "Goiás",
-      //   lat: -17.5,
-      //   lng: -49.0,
-      //   info: "Producción de azúcar y etanol"
-      // }
-    ];
+// ======================================================
+// 1. BASE DE DATOS DE INGENIOS AZUCAREROS DE BRASIL
+// ======================================================
 
-    // COORDENADAS PARA IDENTIFICAR LOS ESTADOS
-    const stateCenters = [
-      { name:"Acre", lat:-9.0, lng:-70.0 },
-      { name:"Alagoas", lat:-9.6, lng:-36.6 },
-      { name:"Amapá", lat:1.4, lng:-51.8 },
-      { name:"Amazonas", lat:-4.0, lng:-64.0 },
-      { name:"Bahia", lat:-12.5, lng:-41.5 },
-      { name:"Ceará", lat:-5.2, lng:-39.5 },
-      { name:"Distrito Federal", lat:-15.8, lng:-47.9 },
-      { name:"Espírito Santo", lat:-19.5, lng:-40.7 },
-      { name:"Goiás", lat:-16.0, lng:-49.5 },
-      { name:"Maranhão", lat:-5.0, lng:-45.0 },
-      { name:"Mato Grosso", lat:-13.0, lng:-56.0 },
-      { name:"Mato Grosso do Sul", lat:-20.5, lng:-54.5 },
-      { name:"Minas Gerais", lat:-18.5, lng:-44.5 },
-      { name:"Pará", lat:-3.5, lng:-52.0 },
-      { name:"Paraíba", lat:-7.2, lng:-36.5 },
-      { name:"Paraná", lat:-24.5, lng:-51.5 },
-      { name:"Pernambuco", lat:-8.3, lng:-37.5 },
-      { name:"Piauí", lat:-7.0, lng:-42.5 },
-      { name:"Rio de Janeiro", lat:-22.2, lng:-42.5 },
-      { name:"Rio Grande do Norte", lat:-5.8, lng:-36.5 },
-      { name:"Rio Grande do Sul", lat:-29.5, lng:-53.0 },
-      { name:"Rondônia", lat:-10.8, lng:-63.0 },
-      { name:"Roraima", lat:2.0, lng:-61.5 },
-      { name:"Santa Catarina", lat:-27.3, lng:-50.5 },
-      { name:"São Paulo", lat:-22.5, lng:-48.5 },
-      { name:"Sergipe", lat:-10.5, lng:-37.3 },
-      { name:"Tocantins", lat:-10.0, lng:-48.0 }
-    ];
+const engenhos = [
 
-    // CREACIÓN DEL GLOBO
-    const globe = Globe()(
-      document.getElementById("globeViz")
-    )
-    .globeImageUrl(
-      "https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg"
-    )
+  {
+    name: "Usina São Martinho",
+    group: "Grupo São Martinho",
+    state: "São Paulo",
+    uf: "SP",
+    lat: -21.3,
+    lng: -48.1,
+    info: "Ingenio de demostración"
+  },
 
-    // DELIMITACIÓN DE ESTADOS
-    .polygonCapColor(() => "rgba(0, 40, 35, 0.35)")
+  {
+    name: "Usina de ejemplo",
+    group: "Grupo de ejemplo",
+    state: "Goiás",
+    uf: "GO",
+    lat: -17.5,
+    lng: -49.0,
+    info: "Ingenio de demostración"
+  }
+
+  // AGREGA AQUÍ TUS INGENIOS REALES
+  //
+  // {
+  //   name: "Nombre del ingenio",
+  //   group: "Grupo económico",
+  //   state: "Minas Gerais",
+  //   uf: "MG",
+  //   lat: -19.0,
+  //   lng: -44.0,
+  //   info: "Azúcar, etanol y bioenergía"
+  // }
+
+];
+
+
+// ======================================================
+// 2. CENTROS GEOGRÁFICOS DE LOS ESTADOS
+// ======================================================
+
+const stateCenters = [
+
+  {name:"Acre", lat:-9.0, lng:-70.0, uf:"AC"},
+  {name:"Alagoas", lat:-9.6, lng:-36.6, uf:"AL"},
+  {name:"Amapá", lat:1.4, lng:-51.8, uf:"AP"},
+  {name:"Amazonas", lat:-4.0, lng:-64.0, uf:"AM"},
+  {name:"Bahia", lat:-12.5, lng:-41.5, uf:"BA"},
+  {name:"Ceará", lat:-5.2, lng:-39.5, uf:"CE"},
+  {name:"Distrito Federal", lat:-15.8, lng:-47.9, uf:"DF"},
+  {name:"Espírito Santo", lat:-19.5, lng:-40.7, uf:"ES"},
+  {name:"Goiás", lat:-16.0, lng:-49.5, uf:"GO"},
+  {name:"Maranhão", lat:-5.0, lng:-45.0, uf:"MA"},
+  {name:"Mato Grosso", lat:-13.0, lng:-56.0, uf:"MT"},
+  {name:"Mato Grosso do Sul", lat:-20.5, lng:-54.5, uf:"MS"},
+  {name:"Minas Gerais", lat:-18.5, lng:-44.5, uf:"MG"},
+  {name:"Pará", lat:-3.5, lng:-52.0, uf:"PA"},
+  {name:"Paraíba", lat:-7.2, lng:-36.5, uf:"PB"},
+  {name:"Paraná", lat:-24.5, lng:-51.5, uf:"PR"},
+  {name:"Pernambuco", lat:-8.3, lng:-37.5, uf:"PE"},
+  {name:"Piauí", lat:-7.0, lng:-42.5, uf:"PI"},
+  {name:"Rio de Janeiro", lat:-22.2, lng:-42.5, uf:"RJ"},
+  {name:"Rio Grande do Norte", lat:-5.8, lng:-36.5, uf:"RN"},
+  {name:"Rio Grande do Sul", lat:-29.5, lng:-53.0, uf:"RS"},
+  {name:"Rondônia", lat:-10.8, lng:-63.0, uf:"RO"},
+  {name:"Roraima", lat:2.0, lng:-61.5, uf:"RR"},
+  {name:"Santa Catarina", lat:-27.3, lng:-50.5, uf:"SC"},
+  {name:"São Paulo", lat:-22.5, lng:-48.5, uf:"SP"},
+  {name:"Sergipe", lat:-10.5, lng:-37.3, uf:"SE"},
+  {name:"Tocantins", lat:-10.0, lng:-48.0, uf:"TO"}
+
+];
+
+
+// ======================================================
+// 3. CREACIÓN DEL GLOBO
+// ======================================================
+
+const globe = Globe()(
+  document.getElementById("globeViz")
+)
+
+.globeImageUrl(
+  "https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg"
+)
+
+.backgroundColor("rgba(0,0,0,0)")
+
+
+// ======================================================
+// 4. DELIMITACIÓN DE LOS ESTADOS BRASILEÑOS
+// ======================================================
+
+// GeoJSON con los límites de las 27 unidades federativas.
+
+fetch(
+  "https://cdn.jsdelivr.net/gh/henriquemalvar/br-geojson@main/dist/estados.geojson"
+)
+
+.then(res => {
+  if (!res.ok) throw new Error("Error cargando estados");
+  return res.json();
+})
+
+.then(data => {
+
+  console.log("Unidades federativas:", data.features.length);
+
+  globe
+    .polygonsData(data.features)
+
+    .polygonCapColor(() => "rgba(0,0,0,0)")
+
     .polygonSideColor(() => "rgba(0,0,0,0)")
-    .polygonStrokeColor(() => "rgb(0, 255, 150)")
-    .polygonStrokeWidth(0.7)
+
+    .polygonStrokeColor(() => "rgb(0,255,150)")
+
+    .polygonStrokeWidth(0.6)
+
     .polygonAltitude(0.012)
 
-    // INFORMACIÓN AL PASAR EL CURSOR
     .polygonLabel(d => {
-      const stateName = d.properties.name;
+
+      const uf = d.properties.sigla;
+
+      const state = stateCenters.find(
+        s => s.uf === uf
+      );
+
       const mills = engenhos.filter(
-        e => e.state.toLowerCase() === stateName.toLowerCase()
+        e => e.uf === uf
       );
 
       return `
         <div style="
-          background:rgba(0,20,30,0.95);
+          background:rgba(0,20,30,0.96);
           border:1px solid #00ff96;
-          padding:10px;
           border-radius:8px;
+          padding:10px 14px;
           color:white;
           font-family:Arial;
+          line-height:1.7;
         ">
-          <b>${stateName}</b><br>
+          <b>${state ? state.name : uf}</b><br>
+          Estado: ${uf}<br>
           Ingenios registrados: ${mills.length}
         </div>
       `;
-    })
 
-    // PUNTOS DE LOS INGENIOS
-    .pointsData(engenhos)
-    .pointLat(d => d.lat)
-    .pointLng(d => d.lng)
-    .pointColor(() => "#00ff96")
-    .pointAltitude(0.025)
-    .pointRadius(0.18)
-    .pointLabel(d => `
-      <div style="
-        background:rgba(0,20,30,0.95);
-        border:1px solid #00ff96;
-        padding:8px;
-        border-radius:8px;
-        color:white;
-      ">
-        <b>${d.name}</b><br>
-        ${d.group}<br>
-        ${d.state}<br>
-        ${d.info || ""}
-      </div>
-    `);
-
-    // ETIQUETAS DE LOS ESTADOS
-    globe
-      .htmlElementsData(stateCenters)
-      .htmlElement(d => {
-        const el = document.createElement("div");
-        el.className = "label-sci";
-        el.textContent = d.name;
-        return el;
-      })
-      .htmlLat(d => d.lat)
-      .htmlLng(d => d.lng);
-
-    // CARGA DE LOS LÍMITES GEOGRÁFICOS
-    fetch(
-      "https://raw.githubusercontent.com/codeforgermany/click_that_hood/main/public/data/brazil-states.geojson"
-    )
-    .then(res => {
-      if (!res.ok) throw new Error("No se pudo cargar el mapa");
-      return res.json();
-    })
-    .then(data => {
-      globe.polygonsData(data.features);
-    })
-    .catch(err => {
-      console.error("Error cargando estados:", err);
     });
 
-    // CONFIGURACIÓN DE ROTACIÓN
-    globe.controls().autoRotate = false;
+})
 
-    // POSICIÓN INICIAL
-    globe.pointOfView({
-      lat: -14,
-      lng: -52,
-      altitude: 2.2
-    });
+.catch(err => {
+  console.error("Error cargando mapa:", err);
+});
 
-  </script>
+
+// ======================================================
+// 5. ETIQUETAS DE LOS ESTADOS
+// ======================================================
+
+globe
+
+.htmlElementsData(stateCenters)
+
+.htmlElement(d => {
+
+  const el = document.createElement("div");
+
+  el.className = "label-sci";
+
+  const mills = engenhos.filter(
+    e => e.uf === d.uf
+  );
+
+  el.innerHTML = `
+    ${d.name}
+    <div class="tooltip">
+      <b>${d.name}</b><br>
+      UF: ${d.uf}<br>
+      Ingenios registrados: ${mills.length}
+    </div>
+  `;
+
+  return el;
+
+})
+
+.htmlLat(d => d.lat)
+
+.htmlLng(d => d.lng);
+
+
+// ======================================================
+// 6. PUNTOS GEOGRÁFICOS DE LOS INGENIOS
+// ======================================================
+
+globe
+
+.pointsData(engenhos)
+
+.pointLat(d => d.lat)
+
+.pointLng(d => d.lng)
+
+.pointColor(() => "#00ff96")
+
+.pointAltitude(0.025)
+
+.pointRadius(0.18)
+
+.pointLabel(d => `
+
+  <div style="
+    background:rgba(0,20,30,0.96);
+    border:1px solid #00ff96;
+    border-radius:8px;
+    padding:10px;
+    color:white;
+    font-family:Arial;
+    line-height:1.7;
+  ">
+
+    <b>${d.name}</b><br>
+    Grupo: ${d.group}<br>
+    Estado: ${d.state} (${d.uf})<br>
+    ${d.info || ""}
+
+  </div>
+
+`);
+
+
+// ======================================================
+// 7. CONFIGURACIÓN DE ROTACIÓN
+// ======================================================
+
+globe.controls().autoRotate = false;
+
+
+// ======================================================
+// 8. POSICIÓN INICIAL DEL GLOBO
+// ======================================================
+
+globe.pointOfView({
+
+  lat: -14,
+
+  lng: -52,
+
+  altitude: 2.2
+
+});
+
+</script>
+
 </body>
 </html>
