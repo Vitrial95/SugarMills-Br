@@ -63,10 +63,11 @@ try {
 
     // CONFIGURACIÓN DE LOS ESTADOS
 
-    .polygonCapColor(() => "rgba(0, 100, 65, 0.20)")
+    .polygonCapColor(() => "rgba(0, 0, 0, 0)")
     .polygonSideColor(() => "rgba(0, 0, 0, 0)")
     .polygonStrokeColor(() => "#00ff96")
     .polygonAltitude(0.003)
+
     .polygonLabel(d => `
       <div style="
         background:#071b20;
@@ -79,7 +80,7 @@ try {
         <b>${d.properties.nome}</b><br>
         Estado: ${d.properties.sigla}
       </div>
-    `);
+    `)
 
   // CARGAR GEOJSON DE BRASIL
 
