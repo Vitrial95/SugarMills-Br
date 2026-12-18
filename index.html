@@ -101,9 +101,320 @@ try {
       }
 
       globe.polygonsData(data.features);
+      
+      const datosUsinas = [
+        ["Santa Helena","Eldorado","Nova Andradina","Mato Grosso do Sul",2600000,-21.999,-53.425,"Em operação"],
+["Santa Luzia","Atvos","Nova Alvorada do Sul","Mato Grosso do Sul",5500000,-21.58843,-54.246976,"Em operação"],
+["Sonora Estancia","Independente","Sonora","Mato Grosso do Sul",2100000,-17.6183,-54.764,"Em operação"],
+["Vicentina","Independente","Vicentina","Mato Grosso do Sul",1200000,-22.48,-54.4091,"Em operação"],
+["Agropeu","Independente","Pompeu","Minas Gerais",1300000,-19.2533,-44.9814,"Em operação"],
+["Arapora","Alvorada","Arapora","Minas Gerais",2270000,-18.4411,-49.1901,"Em operação"],
+["Aroeira","Independente","Tupaciguara","Minas Gerais",3400000,-18.662357,-48.659761,"Em operação"],
+["Bambui","Independente","Bambui","Minas Gerais",2500000,-20.08623,-46.043569,"Em operação"],
+["Bevap","Independente","Joao Pinheiro","Minas Gerais",3000000,-17.06388,-46.18,"Em operação"],
+["Cachoeira","Independente","Tupaciguara","Minas Gerais",400000,-18.5179,-48.7277,"Em operação"],
+["Campo Florido","Coruripe","Campo Florido","Minas Gerais",4400000,-19.8125,-48.7317,"Em operação"],
+["Canapolis","Cmaa","Canapolis","Minas Gerais",2000000,-18.876,-49.2619,"Em operação"],
+["Carneirinho","Coruripe","Carneirinho","Minas Gerais",2250000,-19.81293,-50.784405,"Em operação"],
+["Cerradao","Independente","Frutal","Minas Gerais",2800000,-19.923793,-49.153346,"Em operação"],
+["Conquista de Minas","Delta Sucroenergia","Conquista","Minas Gerais",1100000,-20.019843,-47.625122,"Em operação"],
+["CRV Minas","Japungu","Capinopolis","Minas Gerais",2600000,-18.70188,-49.684574,"Em operação"],
+["DAMFI","Independente","Canapolis","Minas Gerais",1000000,-18.6473,-49.2408,"Em operação"],
+["Dasa","Independente","Serra dos Aimores","Minas Gerais",1400000,-17.83595,-40.18824,"Em operação"],
+["Delta","Delta Sucroenergia","Delta","Minas Gerais",4840000,-19.9727,-47.7687,"Em operação"],
+["Frutal","BP Bioenergy","Frutal","Minas Gerais",2400000,-20.084385,-48.821755,"Em operação"],
+["Itapagipe","BP Bioenergy","Itapagipe","Minas Gerais",1700000,-19.8898,-49.6912,"Em operação"],
+["Ituiutaba","BP Bioenergy","Ituiutaba","Minas Gerais",2400000,-19.014879,-49.675681,"Em operação"],
+["Iturama","Coruripe","Iturama","Minas Gerais",3500000,-19.7098,-50.3402,"Em operação"],
+["Lagoa da Prata","Raizen","Lagoa da Prata","Minas Gerais",3200000,-20.07611,-45.56525,"Em operação"],
+["Limeira do Oeste","Coruripe","Limeira do Oeste","Minas Gerais",2500000,-19.5225,-50.658,"Em operação"],
+["Monte Alegre","Adecoagro","Monte Belo","Minas Gerais",1200000,-21.3832,-46.2465,"Em operação"],
+["Passos","Ipiranga","Passos","Minas Gerais",2000000,-20.661676,-46.553139,"Em operação"],
+["Rio do Cachimbo","Independente","Joao Pinheiro","Minas Gerais",400000,-17.844747,-45.872147,"Em operação"],
+["Santa Juliana","BP Bioenergy","Santa Juliana","Minas Gerais",4092000,-19.54412,-47.425823,"Em operação"],
+["Santa Vitoria","Jalles Machado","Santa Vitoria","Minas Gerais",2700000,-18.774408,-50.232713,"Em operação"],
+["Santo Angelo","USA","Pirajuba","Minas Gerais",4100000,-19.9598,-48.5653,"Em operação"],
+["Sao Judas Tadeu","Sada","Jaiba","Minas Gerais",1500000,-15.199759,-43.884228,"Em operação"],
+["Uberaba","Balbo","Uberaba","Minas Gerais",4500000,-19.393934,-47.823005,"Em operação"],
+["Vale do Paracatu","VPA Bioenergia","Paracatu","Minas Gerais",1850000,-17.100167,-46.634917,"Em operação"],
+["Vale do Pontal","Cmaa","Limeira do Oeste","Minas Gerais",2700000,-19.296594,-50.794512,"Em operação"],
+["Vale do Tijuco","Cmaa","Uberaba","Minas Gerais",5000000,-19.35323,-48.24392,"Em operação"],
+["Veredas","Independente","Joao Pinheiro","Minas Gerais",1000000,-17.73173,-45.83383,"Em operação"],
+["Volta Grande","Delta Sucroenergia","Conceicao das Alagoas","Minas Gerais",5060000,-19.9799,-48.2645,"Em operação"],
+["WD","Independente","Joao Pinheiro","Minas Gerais",2200000,-18.2177,-45.9906,"Em operação"],
+["Pagrisa","Independente","Ulianopolis","Para",1100000,-3.71751,-47.4876,"Em operação"],
+["Agroval","Japungu","Santa Rita","Paraiba",1000000,-7.09156,-34.9811,"Em operação"],
+["D'Padua","Independente","Rio Tinto","Paraiba",700000,-6.6119,-35.0584,"Em operação"],
+["Giasa","Olho D'Agua","Pedras de Fogo","Paraiba",1200000,-7.35339,-35.0283,"Em operação"],
+["Japungu","Japungu","Santa Rita","Paraiba",1200000,-7.09156,-34.9811,"Em operação"],
+["Miriri","Independente","Mamanguape","Paraiba",940500,-6.85955,-35.1281,"Em operação"],
+["Monte Alegre","Soares de Oliveira","Mamanguape","Paraiba",875000,-6.85955,-35.1281,"Em operação"],
+["Sao Joao","Independente","Santa Rita","Paraiba",800000,-7.1328,-35.0098,"Em operação"],
+["Tabu","Independente","Caapora","Paraiba",700000,-7.50782,-34.877753,"Em operação"],
+["Bandeirantes","Independente","Bandeirantes","Parana",2300000,-23.0973,-50.3487,"Em operação"],
+["Cidade Gaucha","Santa Terezinha","Cidade Gaucha","Parana",2000000,-23.3726,-52.905,"Em operação"],
+["Clarion","Independente","Ibaiti","Parana",1100000,null,null,""],
+["Coopcana","Coopcana","Sao Carlos do Ivai","Parana",4000000,-23.2681,-52.4889,"Em operação"],
+["Cooperval","Independente","Jandaia do Sul","Parana",1420000,-23.6859,-51.6926,"Ampliação"],
+["Dacalda","Independente","Jacarezinho","Parana",1500000,-23.1609,-50.1031,"Em operação"],
+["Florestopolis","Alto Alegre","Florestopolis","Parana",2200000,-22.8737,-51.4121,"Em operação"],
+["Ivate","Santa Terezinha","Ivate","Parana",2200000,-23.3873,-53.4354,"Em operação"],
+["Jacarezinho","Maringa","Jacarezinho","Parana",2600000,-23.0935,-49.9416,"Em operação"],
+["Junqueira","Alto Alegre","Colorado","Parana",3800000,-22.9301,-51.9507,"Em operação"],
+["Maringa","Santa Terezinha","Maringa","Parana",2200000,-23.3991,-52.09369,"Em operação"],
+["Jussara","CMNP","Jussara","Parana",2800000,-23.5652,-52.4277,"Em operação"],
+["Nova Londrina","CMNP","Nova Londrina","Parana",1000000,-22.79829,-52.99079,"Em operação"],
+["Nova Produtiva","Independente","Astorga","Parana",1200000,-23.0944,-51.6423,"Em operação"],
+["Paranacity","Santa Terezinha","Paranacity","Parana",3100000,-22.8764,-52.1831,"Em operação"],
+["Rondon","Santa Terezinha","Rondon","Parana",1800000,-23.3692,-52.7098,"Em operação"],
+["Santo Inacio","Alto Alegre","Santo Inacio","Parana",2800000,-22.6509,-51.8041,"Em operação"],
+["Tapejara","Santa Terezinha","Tapejara","Parana",3500000,-23.752,-52.8828,"Em operação"],
+["Terra Rica","Santa Terezinha","Terra Rica","Parana",2000000,-22.7897,-52.717,"Em operação"],
+["Vale do Ivai","Renuka","Sao Pedro do Ivai","Parana",2200000,-23.8559,-51.8896,"Em operação"],
+["Agrocan","Independente","Joaquim Nabuco","Pernambuco",1000000,-8.62536,-35.5257,"Em operação"],
+["Alcoolquimica","JB","Vitoria de Santo Antao","Pernambuco",1500000,-8.226271,-35.275554,"Em operação"],
+["Central Olho D´Agua","Olho D'Agua","Camutanga","Pernambuco",2200000,-7.42161,-35.2536,"Em operação"],
+["COAF","AFCP","Timbauba","Pernambuco",1500000,-7.55095,-35.2734,"Em operação"],
+["Cooafsul","Independente","Ribeirao","Pernambuco",1200000,-8.53357,-35.386155,"Em operação"],
+["Cucau","EQM","Rio Formoso","Pernambuco",1500000,-8.64092,-35.2712,"Em operação"],
+["Ipojuca","Independente","Ipojuca","Pernambuco",900000,-8.39317,-35.0916,"Em operação"],
+["Laranjeiras","Independente","Vicencia","Pernambuco",900000,-7.656455,-35.364455,"Em operação"],
+["Petribu","Petribu","Lagoa do Itaenga","Pernambuco",1700000,null,null,""],
+["Sao Jose","Independente","Igarassu","Pernambuco",1300000,-7.82154,-35.0108,"Em operação"],
+["Trapiche","Andrade Bezzerra","Sirinhaem","Pernambuco",1500000,-8.580449,-35.129459,"Em operação"],
+["Uniao e Industria","Independente","Escada","Pernambuco",830000,null,null,""],
+["Comvap","Olho D'Agua","Uniao","Piaui",1600000,-4.85328,-42.8844,"Em operação"],
+["Agrisa","Polimix","Cabo Frio","Rio de Janeiro",300000,-22.6033,-42.1572,"Em operação"],
+["Canabrava","Independente","Campos dos Goytacazes","Rio de Janeiro",1500000,-21.526184,-41.258297,"Em operação"],
+["Paraiso","Coagro","Campos dos Goytacazes","Rio de Janeiro",900000,-21.9034,-41.288,"Em operação"],
+["Sapucaia","Coagro","Campos dos Goytacazes","Rio de Janeiro",1500000,-21.9034,-41.288,"Em operação"],
+["Agropaulo","Agropaulo","Ceara-Mirim","Rio Grande do Norte",500000,-5.62943,-35.4115,"Em operação"],
+["Baia Formosa","Farias","Baia Formosa","Rio Grande do Norte",1800000,-6.41627,-35.0557,"Em operação"],
+["Estivas","Pipa Agroindustrial","Ares","Rio Grande do Norte",2000000,-6.23291,-35.21,"Em operação"],
+["Agua Bonita","Independente","Taruma","Sao Paulo",1700000,-22.746,-50.6015,"Em operação"],
+["Alcoazul","Nova Aralco","Aracatuba","Sao Paulo",2200000,-21.0578,-50.4656,"Em operação"],
+["Alcoeste","Arakaki","Fernandopolis","Sao Paulo",2500000,-20.2364,-50.3453,"Em operação"],
+["Alta Floresta","Alto Alegre","Presidente Prudente","Sao Paulo",1800000,-21.8651,-51.2587,"Em operação"],
+        ["Alta Mogiana","Alta Mogiana","Sao Joaquim da Barra","Sao Paulo",7700000,-20.48003,-47.8744,"Em operação"],
+["Andrade","Viralcool","Pitangueiras","Sao Paulo",3500000,-20.93854,-48.25007,"Em operação"],
+["Aralco","Nova Aralco","Santo Antonio do Aracangua","Sao Paulo",2200000,null,null,""],
+["Ariranha","Colombo","Ariranha","Sao Paulo",6200000,-21.2156,-48.8391,"Em operação"],
+["Atena","Atena","Martinopolis","Sao Paulo",1800000,-22.1507,-51.0286,"Em operação"],
+["Avare","Furlan","Avare","Sao Paulo",2400000,-22.9243,-48.9288,"Em operação"],
+["Baldin","Independente","Pirassununga","Sao Paulo",1800000,-22.0115,-47.445,"Em operação"],
+["Barra","Raizen","Barra Bonita","Sao Paulo",7500000,-22.4777,-48.5347,"Em operação"],
+["Barra Grande","Zilor","Lencois Paulista","Sao Paulo",5200000,-22.6253,-48.7568,"Em operação"],
+["Batatais","Batatais","Batatais","Sao Paulo",4500000,-20.7451,-47.5698,"Em operação"],
+["Bazan","Bazan","Pontal","Sao Paulo",4000000,-21.00031,-48.02103,"Em operação"],
+["Bela Vista","Bazan","Pontal","Sao Paulo",3000000,-20.9418,-48.08426,"Em operação"],
+["Benalcool","Raizen","Bento de Abreu","Sao Paulo",1300000,-21.2316,-50.775,"Em operação"],
+["Salto Botelho","Zilor","Lucelia","Sao Paulo",2900000,-21.5661,-50.9598,"Em operação"],
+["Bonfim","Raizen","Guariba","Sao Paulo",4900000,-21.4178,-48.2881,"Em operação"],
+["Branco Peres","Branco Peres","Adamantina","Sao Paulo",1500000,-21.4898,-51.0297,"Em operação"],
+["Bravia Bioenergia (ex TGM)","Independente","Cerqueira Cesar","Sao Paulo",2000000,-22.914077,-49.000187,"Em operação"],
+["Buriti","Pedra","Buritizal","Sao Paulo",3100000,-20.2184,-47.6535,"Em operação"],
+["Cafealcool","Independente","Cafelandia","Sao Paulo",300000,-21.7736,-49.6114,"Em operação"],
+["California","Independente","Parapua","Sao Paulo",2000000,-21.9146,-50.8655,"Em operação"],
+["Catanduva","Cofco","Catanduva","Sao Paulo",4600000,-21.1003,-48.9799,"Em operação"],
+["Cevasa","Batatais","Patrocinio Paulista","Sao Paulo",2800000,-20.7518,-47.4313,"Em operação"],
+["Clementina","Clealco","Clementina","Sao Paulo",2777000,-21.582,-50.4311,"Em operação"],
+["Colorado","Colorado","Guaira","Sao Paulo",7500000,-20.2832,-48.185,"Em operação"],
+["Conquista do Pontal","Atvos","Mirante do Paranapanema","Sao Paulo",5500000,-22.3991,-52.1002,"Em operação"],
+["Continental","Colorado","Colombia","Sao Paulo",2600000,-20.2363,-48.6236,"Em operação"],
+["Coplasa","Moreno","Planalto","Sao Paulo",6000000,-20.992495,-49.894517,"Em operação"],
+["Corrego Azul","Independente","Promissao","Sao Paulo",400000,-21.63424,-49.84019,"Em operação"],
+["Costa Pinto","Raizen","Piracicaba","Sao Paulo",4700000,-22.6397,-47.68439,"Em operação"],
+["Cruz Alta","Guarani","Olimpia","Sao Paulo",5500000,-20.68838,-49.11125,"Em operação"],
+["Da Mata","Independente","Valparaiso","Sao Paulo",2500000,-21.0514,-50.8446,"Em operação"],
+["Da Pedra","Pedra","Serrana","Sao Paulo",4300000,-21.1787,-47.6253,"Em operação"],
+["Da Serra","Raizen","Ibate","Sao Paulo",2000000,-22.0135,-48.0021,"Em operação"],
+["Decasa","Independente","Caiua","Sao Paulo",2200000,null,null,""],
+["Della Coletta","Independente","Bariri","Sao Paulo",2000000,-22.0576,-48.7116,"Em operação"],
+["Descalvado","Ipiranga","Descalvado","Sao Paulo",1900000,-21.8318,-47.7505,"Em operação"],
+["Destivale","Raizen","Aracatuba","Sao Paulo",1500000,-21.0761,-50.5441,"Em operação"],
+["Diamante","Raizen","Jau","Sao Paulo",2200000,-22.36968,-48.69291,"Em operação"],
+["Diana","Santa Isabel","Avanhandava","Sao Paulo",1850000,-21.4013,-49.8935,"Em operação"],
+["Ener Sugar","Amerra","Ibirarema","Sao Paulo",2200000,-22.76806,-50.11175,"Em operação"],
+["Ester","Independente","Cosmopolis","Sao Paulo",2000000,-22.6573,-47.2109,"Em operação"],
+["Ferrari","Ferrari","Pirassununga","Sao Paulo",3500000,-21.84549,-47.36306,"Em operação"],
+["Figueira","Nova Aralco","Buritama","Sao Paulo",1500000,-21.103424,-50.229353,"Em operação"],
+["Gasa","Raizen","Andradina","Sao Paulo",3400000,-20.7699,-51.2587,"Em operação"],
+["Generalco","Nova Aralco","General Salgado","Sao Paulo",2000000,-20.5751,-50.3844,"Em operação"],
+["Granelli","Independente","Charqueada","Sao Paulo",350000,-22.5185,-47.7139,"Em operação"],
+["Guaira","Independente","Guaira","Sao Paulo",2500000,-20.4184,-48.2114,"Em operação"],
+["Guariroba","BP Bioenergy","Pontes Gestal","Sao Paulo",2075000,-20.1144,-49.75944,"Em operação"],
+["Iacanga","Ipiranga","Iacanga","Sao Paulo",3500000,-21.798113,-49.011766,"Em operação"],
+["Iberia","Toledo","Bora","Sao Paulo",1500000,-22.1656,-50.4839,"Em operação"],
+["Interlagos","Santa Adelia","Pereira Barreto","Sao Paulo",2500000,-20.5299,-51.247,"Em operação"],
+["Ipaussu","Raizen","Ipaussu","Sao Paulo",2300000,-23.10321,-49.59286,"Em operação"],
+["Ipe","Pedra","Nova Independencia","Sao Paulo",4200000,-21.1658,-51.4697,"Em operação"],
+["Iracema","Sao Martinho","Iracemapolis","Sao Paulo",3500000,-22.58636,-47.53108,"Em operação"],
+["Itajobi","Itajobi","Marapoama","Sao Paulo",2500000,-21.1942,-49.1387,"Em operação"],
+["Itapira","Virgolino de Oliveira","Itapira","Sao Paulo",1700000,null,null,""],
+["Jose Bonifacio","Virgolino de Oliveira","Jose Bonifacio","Sao Paulo",3700000,null,null,""],
+["Junqueira","Raizen","Igarapava","Sao Paulo",3100000,-19.9888,-47.7972,"Em operação"],
+["Cresciumal","Ferrari","Leme","Sao Paulo",2100000,-22.16149,-47.25911,"Em operação"],
+["Lins","Independente","Lins","Sao Paulo",3000000,-21.6005,-49.54,"Em operação"],
+["Londra","Independente","Itai","Sao Paulo",1100000,-23.5289,-48.9378,"Em operação"],
+["Lopes da Silva","Independente","Sertaozinho","Sao Paulo",600000,-21.20078,-48.04133,"Em operação"],
+["Madhu","Renuka","Promissao","Sao Paulo",6500000,-21.63424,-49.84019,"Em operação"],
+["Malosso","Independente","Itapolis","Sao Paulo",820000,-21.62772,-48.83048,"Em operação"],
+["Mandu","Guarani","Guaira","Sao Paulo",3500000,-20.4184,-48.2114,"Em operação"],
+["Manduri","Santa Maria","Manduri","Sao Paulo",500000,-23.044248,-49.257325,"Em operação"],
+["Maracai","Raizen","Maracai","Sao Paulo",3600000,-22.57508,-50.65362,"Em operação"],
+["Mendonca","Santa Isabel","Mendonca","Sao Paulo",2950000,-21.15307,-49.6115,"Em operação"],
+["Meridiano","Cofco","Meridiano","Sao Paulo",4000000,-20.45703,-50.205,"Em operação"],
+["Mococa","Ipiranga","Mococa","Sao Paulo",2200000,-21.34407,-47.15552,"Em operação"],
+["Moema","BP Bioenergy","Orindiuva","Sao Paulo",5000000,-20.2352,-49.3598,"Em operação"],
+["Moncoes","Virgolino de Oliveira","Moncoes","Sao Paulo",2400000,null,null,""],
+["Moreno","Moreno","Luis Antonio","Sao Paulo",3700000,-21.4819,-47.7702,"Em operação"],
+["Mundial","Raizen","Mirandopolis","Sao Paulo",1500000,-21.19795,-51.21567,"Em operação"],
+["Narandiba","Cocal","Narandiba","Sao Paulo",6336000,-22.532332,-51.50651,"Em operação"],
+["Nardini","Nardini","Vista Alegre do Alto","Sao Paulo",4500000,-21.18546,-48.65417,"Em operação"],
+["Alianca","Atena","Penapolis","Sao Paulo",930000,-21.4216,-50.0826,"Em operação"],
+["Nova Castilho","Independente","Nova Castilho","Sao Paulo",440000,-20.75336,-50.309693,"Construção"],
+["Nova Era","Independente","Ibate","Sao Paulo",300000,-21.9655,-48.0878,"Em operação"],
+["Nova Moreno","Moreno","Monte Aprazivel","Sao Paulo",3300000,-20.7493,-49.7179,"Em operação"],
+["Nova Platina","Zambianco","Platina","Sao Paulo",500000,-22.66365,-50.21668,"Em operação"],
+["Nova Unialco","Bunge","Guararapes","Sao Paulo",2800000,-21.4572,-50.7886,"Em operação"],
+["Novo Horizonte","Santa Isabel","Novo Horizonte","Sao Paulo",3250000,-21.51049,-49.2099,"Em operação"],
+["Ouroeste","BP Bioenergy","Ouroeste","Sao Paulo",2000000,-19.952,-50.4352,"Em operação"],
+["Palestina","Colombo","Palestina","Sao Paulo",2100000,-20.209686,-49.615368,"Em operação"],
+["Paraguacu","Cocal","Paraguacu Paulista","Sao Paulo",4320000,-22.47395,-50.7888,"Em operação"],
+["Paraguacu Paulista","Raizen","Paraguacu Paulista","Sao Paulo",1300000,-22.46578,-50.49197,"Em operação"],
+["Paraiso","Raizen","Brotas","Sao Paulo",2000000,-22.3493,-48.1055,"Em operação"],
+["Paraiso","Tiete Agroindustrial","Paraiso","Sao Paulo",2600000,-21.04488,-48.72026,"Em operação"],
+["Pauliceia","Carlos Lyra","Pauliceia","Sao Paulo",2600000,-21.27849,-51.7751,"Em operação"],
+["Pederneiras","Zambianco","Tiete","Sao Paulo",1000000,-22.9736,-47.79461,"Em operação"],
+["Pitangueiras","Independente","Pitangueiras","Sao Paulo",3500000,-21.05223,-48.26262,"Em operação"],
+["Potirendaba","Cofco","Potirendaba","Sao Paulo",3400000,-21.10512,-49.3271,"Em operação"],
+["Quata","Zilor","Quata","Sao Paulo",3900000,-22.26208,-50.64804,"Em operação"],
+["Queiroz","Clealco","Queiroz","Sao Paulo",4500000,-21.805,-50.215,"Em operação"],
+["Rafard","Raizen","Rafard","Sao Paulo",2700000,-23.00134,-47.52966,"Em operação"],
+["Rio Vermelho","Bunge","Junqueiropolis","Sao Paulo",4000000,-21.339,-51.366,"Em operação"],
+["Rosa","Independente","Boituva","Sao Paulo",300000,-23.2392,-47.6141,"Em operação"],
+        ["Santa Adelia","Santa Adelia","Jaboticabal","Sao Paulo",2500000,-21.27953,-48.1729,"Em operação"],
+["Santa Albertina","Colombo","Santa Albertina","Sao Paulo",3000000,-20.03954,-50.67597,"Em operação"],
+["Santa Candida","Raizen","Bocaina","Sao Paulo",3000000,-22.1056,-48.4817,"Em operação"],
+["Santa Cruz","Sao Martinho","Americo Brasiliense","Sao Paulo",5200000,-21.7545,-48.0793,"Em operação"],
+["Santa Fe","Itaquere","Nova Europa","Sao Paulo",4500000,-21.81844,-48.61374,"Em operação"],
+["Santa Ines","Viralcool","Sertaozinho","Sao Paulo",800000,-21.0861,-48.0343,"Em operação"],
+["Santa Lucia","Independente","Araras","Sao Paulo",1700000,-22.3353,-47.4054,"Em operação"],
+["Santa Maria","J. Pilon","Cerquilho","Sao Paulo",1600000,-23.1615,-47.7832,"Em operação"],
+["Santa Rita","Santa Rita","Santa Rita do Passa Quatro","Sao Paulo",2500000,-21.71978,-47.6395,"Em operação"],
+["Santa Rosa","Independente","Boituva","Sao Paulo",1200000,-23.2392,-47.6141,"Em operação"],
+["Santo Antonio","Balbo","Sertaozinho","Sao Paulo",3200000,-21.12028,-47.96083,"Em operação"],
+["Sao Domingos","Independente","Catanduva","Sao Paulo",2500000,-21.0983,-49.0206,"Em operação"],
+["Sao Francisco","Raizen","Elias Fausto","Sao Paulo",1700000,-23.0244,-47.457,"Em operação"],
+["Sao Francisco","Balbo","Sertaozinho","Sao Paulo",1500000,-21.12028,-47.96083,"Em operação"],
+["Sao Joao","Coxabengoa","Sao Joao da Boa Vista","Sao Paulo",3500000,-21.92753,-46.92481,"Em operação"],
+["Sao Jose","Zilor","Macatuba","Sao Paulo",5500000,-22.48751,-48.78048,"Em operação"],
+["Sao Jose da Colina","Guarani","Colina","Sao Paulo",4000000,-20.662,-48.535,"Em operação"],
+["Sao Jose da Estiva","Independente","Novo Horizonte","Sao Paulo",4000000,-21.48558,-49.18713,"Em operação"],
+["Sao Luiz","Vale do Verdao","Pirassununga","Sao Paulo",3000000,-21.84549,-47.36306,"Em operação"],
+["Sao Luiz - Ourinhos","Independente","Ourinhos","Sao Paulo",3000000,-22.93718,-49.7689,"Em operação"],
+["Sao Manoel","Independente","Sao Manuel","Sao Paulo",3900000,-22.6703,-48.5429,"Em operação"],
+["Sao Martinho","Sao Martinho","Pradopolis","Sao Paulo",10500000,-21.31472,-48.12295,"Em operação"],
+["Sebastianopolis","Cofco","Sebastianopolis do Sul","Sao Paulo",5000000,-20.5821,-49.9519,"Em operação"],
+["Tanabi","Guarani","Tanabi","Sao Paulo",1700000,-20.4871,-49.5406,"Em operação"],
+["Taruma","Raizen","Taruma","Sao Paulo",4400000,-22.78654,-50.55058,"Em operação"],
+["Tirolli","Independente","Palmital","Sao Paulo",200000,-22.9083,-50.2787,"Em operação"],
+["Ubarana","Tiete Agroindustrial","Ubarana","Sao Paulo",2000000,-21.211707,-49.741874,"Em operação"],
+["Umoe Bioenergia","Umoe","Sandovalina","Sao Paulo",2600000,-22.557886,-51.827412,"Em operação"],
+["Univalem","Raizen","Valparaiso","Sao Paulo",2800000,-21.32947,-50.95511,"Em operação"],
+["USJ","USJ","Araras","Sao Paulo",3800000,-22.3353,-47.4054,"Em operação"],
+["Vale","Independente","Onda Verde","Sao Paulo",1800000,-20.60204,-49.19947,"Em operação"],
+["Vale do Parana","CMNP","Suzanapolis","Sao Paulo",1930000,-20.3895,-51.0325,"Em operação"],
+["Vale do Rosario","Raizen","Morro Agudo","Sao Paulo",6500000,-20.61579,-48.0004,"Em operação"],
+["Vertente","Guarani","Guaraci","Sao Paulo",1800000,-20.4055,-49.0006,"Em operação"],
+["Viralcool I","Viralcool","Pitangueiras","Sao Paulo",4200000,-20.93854,-48.25007,"Em operação"],
+["Viralcool II","Viralcool","Castilho","Sao Paulo",3900000,-21.0875,-51.58388,"Em operação"],
+["Vista Alegre","Tavares de Almeida","Itapetininga","Sao Paulo",2500000,-23.4889,-48.1033,"Em operação"],
+["Zanin","Raizen","Araraquara","Sao Paulo",2600000,-21.9122,-48.1139,"Em operação"],
+["Campo Lindo","Independente","Nossa Senhora das Dores","Sergipe",800000,-10.4831,-37.1209,"Em operação"],
+["Iolando Leite","Independente","Capela","Sergipe",200000,-10.508938,-36.974266,"Em operação"],
+["Sao Jose do Pinheiro","Independente","Laranjeiras","Sergipe",950000,-10.7687,-37.214,"Em operação"],
+["Taquari","Independente","Capela","Sergipe",540000,-10.508938,-36.974266,"Em operação"],
+["Pedro Afonso","BP Bioenergy","Pedro Afonso","Tocantins",3400000,-9.196298,-48.140067,"Em operação"]
+];
 
-      status.innerText =
-        "BRASIL | " + data.features.length + " ESTADOS Y DF CARGADOS";
+const todasAsUsinas = datosUsinas.map(u => ({
+  name: u[0],
+  group: u[1],
+  municipality: u[2],
+  state: u[3],
+  capacityTonsPerCrop: u[4],
+  lat: u[5],
+  lng: u[6],
+  epeStatus: u[7]
+}));
+
+const usinasComCoordenadas = todasAsUsinas.filter(u =>
+  u.lat !== null && u.lng !== null &&
+  Number.isFinite(u.lat) && Number.isFinite(u.lng) &&
+  u.lat >= -34 && u.lat <= 6 &&
+  u.lng >= -75 && u.lng <= -32
+);
+
+const escapar = valor => String(valor ?? "")
+  .replaceAll("&", "&amp;")
+  .replaceAll("<", "&lt;")
+  .replaceAll(">", "&gt;")
+  .replaceAll('"', "&quot;")
+  .replaceAll("'", "&#039;");
+
+globe
+  .pointsData(usinasComCoordenadas)
+  .pointLat(u => u.lat)
+  .pointLng(u => u.lng)
+  .pointAltitude(0.012)
+  .pointRadius(0.075)
+  .pointColor(() => "#ffd84d")
+  .pointResolution(12)
+  .pointLabel(u => `
+    <div style="
+      min-width:230px;
+      max-width:290px;
+      padding:13px;
+      border:1px solid rgba(255,216,77,.8);
+      border-radius:10px;
+      background:rgba(5,12,18,.97);
+      color:#f4f7fa;
+      font-family:Arial,sans-serif;
+      box-shadow:0 8px 28px rgba(0,0,0,.5);
+    ">
+      <div style="
+        font-size:15px;
+        font-weight:bold;
+        color:#ffd84d;
+        margin-bottom:8px;
+      ">
+        ${escapar(u.name)}
+      </div>
+      <div style="font-size:12px;line-height:1.7">
+        <div><b>Grupo:</b> ${escapar(u.group || "—")}</div>
+        <div><b>Municipio:</b> ${escapar(u.municipality || "—")}</div>
+        <div><b>Estado:</b> ${escapar(u.state || "—")}</div>
+        <div><b>Capacidad:</b> ${
+          u.capacityTonsPerCrop
+            ? u.capacityTonsPerCrop.toLocaleString("pt-BR") + " t/safra"
+            : "—"
+        }</div>
+        <div><b>Situação EPE:</b> ${escapar(u.epeStatus || "—")}</div>
+      </div>
+    </div>
+  `);
+
+window.usinasBrasil = todasAsUsinas;
+window.usinasBrasilNoGlobo = usinasComCoordenadas;
+
+status.innerText =
+  "BRASIL | 27 ESTADOS | " +
+  usinasComCoordenadas.length +
+  " USINAS NO GLOBO";
+
+console.log("Total de registros:", todasAsUsinas.length);
+console.log("Usinas com coordenadas:", usinasComCoordenadas.length);
 
       console.log("GeoJSON:", data);
 
@@ -116,7 +427,7 @@ try {
       });
 
       globe.controls().autoRotate = false;
-
+      
     })
     .catch(error => {
       status.innerText = "ERROR GEOJSON: " + error.message;
